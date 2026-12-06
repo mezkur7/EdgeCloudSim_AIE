@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<applications>
+	<application name="LLM_VOICE_COMMAND">
+		<usage_percentage>40</usage_percentage>
+		<prob_cloud_selection>10</prob_cloud_selection>
+		<poisson_interarrival>5</poisson_interarrival>
+		<active_period>45</active_period>
+		<idle_period>15</idle_period>
+		<data_upload>15</data_upload>
+		<data_download>5</data_download>
+		<task_length>4500</task_length>
+		<required_core>1</required_core>
+		<vm_utilization_on_edge>15</vm_utilization_on_edge>
+		<vm_utilization_on_cloud>5</vm_utilization_on_cloud>
+		<vm_utilization_on_mobile>45</vm_utilization_on_mobile>
+		<delay_sensitivity>0.85</delay_sensitivity>
+		<max_delay_requirement>0.5</max_delay_requirement>
+	</application>
+
+	<application name="LLM_SCENE_REASONING">
+		<usage_percentage>35</usage_percentage>
+		<prob_cloud_selection>30</prob_cloud_selection>
+		<poisson_interarrival>8</poisson_interarrival>
+		<active_period>60</active_period>
+		<idle_period>20</idle_period>
+		<data_upload>180</data_upload>
+		<data_download>25</data_download>
+		<task_length>16000</task_length>
+		<required_core>2</required_core>
+		<vm_utilization_on_edge>35</vm_utilization_on_edge>
+		<vm_utilization_on_cloud>12</vm_utilization_on_cloud>
+		<vm_utilization_on_mobile>85</vm_utilization_on_mobile>
+		<delay_sensitivity>0.60</delay_sensitivity>
+		<max_delay_requirement>1.5</max_delay_requirement>
+	</application>
+
+	<application name="LLM_INFOTAINMENT_CHAT">
+		<usage_percentage>25</usage_percentage>
+		<prob_cloud_selection>60</prob_cloud_selection>
+		<poisson_interarrival>12</poisson_interarrival>
+		<active_period>60</active_period>
+		<idle_period>30</idle_period>
+		<data_upload>45</data_upload>
+		<data_download>120</data_download>
+		<task_length>32000</task_length>
+		<required_core>2</required_core>
+		<vm_utilization_on_edge>55</vm_utilization_on_edge>
+		<vm_utilization_on_cloud>20</vm_utilization_on_cloud>
+		<vm_utilization_on_mobile>100</vm_utilization_on_mobile>
+		<delay_sensitivity>0.25</delay_sensitivity>
+		<max_delay_requirement>3.5</max_delay_requirement>
+	</application>
+</applications>
