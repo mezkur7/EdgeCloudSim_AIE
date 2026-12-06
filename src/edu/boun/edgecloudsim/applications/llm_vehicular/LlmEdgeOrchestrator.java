@@ -73,7 +73,14 @@ public class LlmEdgeOrchestrator extends EdgeOrchestrator {
                 maxTaskLength = length;
         }
         mabHelper = new MultiArmedBanditHelper(minTaskLength, maxTaskLength);
-        gameTheoryHelper = new GameTheoryHelper(0, 20, SimManager.getInstance().getNumOfMobileDevice());
+        gameTheoryHelper = null;
+    }
+
+    private GameTheoryHelper getGameTheoryHelper() {
+        if (gameTheoryHelper == null) {
+            gameTheoryHelper = new GameTheoryHelper(0, 20, SimManager.getInstance().getNumOfMobileDevice());
+        }
+        return gameTheoryHelper;
     }
 
     @Override
@@ -126,7 +133,7 @@ public class LlmEdgeOrchestrator extends EdgeOrchestrator {
                     .getUploadDelay(task.getMobileDeviceId(), CLOUD_DATACENTER_VIA_CN, task);
             double edgeUtil = getAvgEdgeUtilization();
 
-            double prob = gameTheoryHelper.getPi(task.getMobileDeviceId(), task.getCloudletLength(),
+            double prob = getGameTheoryHelper().getPi(task.getMobileDeviceId(), task.getCloudletLength(),
                     wlanDelay, wanDelay, edgeUtil);
             if (SimUtils.getRandomDoubleNumber(0, 1) < prob)
                 result = EDGE_RSU;

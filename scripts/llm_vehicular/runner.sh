@@ -60,7 +60,7 @@ mkdir -p "$scenario_out_folder" || exit 1
 "$java_command" \
 	-classpath "$classpath" \
 	-Djava.library.path="${project_root}/lib/native/linux" \
-	edu.boun.edgecloudsim.applications.sample_app5.VehicularMainApp \
+	edu.boun.edgecloudsim.applications.llm_vehicular.LlmMainApp \
 	"$scenario_conf_file" \
 	"$scenario_edge_devices_file" \
 	"$scenario_applications_file" \
