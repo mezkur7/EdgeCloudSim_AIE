@@ -26,7 +26,7 @@ public class LlmLoadGenerator extends LoadGeneratorModel {
         for (int i = 0; i < taskLookUpTable.length; i++) {
             if (taskLookUpTable[i][0] == 0)
                 continue;
-            expRngList[i] = new ExponentialDistribution(taskLookUpTable[i][1]);
+            expRngList[i] = new ExponentialDistribution(taskLookUpTable[i][2]);
         }
 
         for (int i = 0; i < numberOfMobileDevices; i++) {
@@ -48,7 +48,9 @@ public class LlmLoadGenerator extends LoadGeneratorModel {
             }
 
             taskTypeOfDevices[i] = randomTaskType;
-            double virtualTime = SimUtils.getRandomDoubleNumber(0, taskLookUpTable[randomTaskType][1]);
+            double poissonMean = taskLookUpTable[randomTaskType][2];
+            double virtualTime = SimSettings.CLIENT_ACTIVITY_START_TIME
+                    + SimUtils.getRandomDoubleNumber(0, poissonMean);
 
             while (virtualTime < simulationTime) {
                 int pesNumber = (int) taskLookUpTable[randomTaskType][8];

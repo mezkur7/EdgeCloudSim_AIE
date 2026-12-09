@@ -91,7 +91,7 @@ public class LlmEdgeOrchestrator extends EdgeOrchestrator {
         if (policy.equals("MOBILITY_LLM_AWARE")) {
             result = selectLlmMobilityAwareTarget(task);
         }
-        // 2. Pure Baselines (useful for ablation charts in thesis/report)
+        // 2. Pure Baselines
         else if (policy.equals("ONLY_LOCAL")) {
             result = LOCAL_OBU;
         } else if (policy.equals("ONLY_EDGE")) {
@@ -99,7 +99,7 @@ public class LlmEdgeOrchestrator extends EdgeOrchestrator {
         } else if (policy.equals("ONLY_CLOUD_CN")) {
             result = CLOUD_VIA_CN;
         }
-        // 3. Competitor Algorithms from sample_app5 / Week 9 Lecture
+        // 3. Competitor Algorithms
         else if (policy.equals("RANDOM")) {
             double randomNumber = SimUtils.getRandomDoubleNumber(0, 1);
             if (randomNumber < 0.25)
@@ -131,14 +131,24 @@ public class LlmEdgeOrchestrator extends EdgeOrchestrator {
                     .getUploadDelay(task.getMobileDeviceId(), EDGE_DATACENTER_ID, task);
             double wanDelay = SimManager.getInstance().getNetworkModel()
                     .getUploadDelay(task.getMobileDeviceId(), CLOUD_DATACENTER_VIA_CN, task);
-            double edgeUtil = getAvgEdgeUtilization();
 
-            double prob = getGameTheoryHelper().getPi(task.getMobileDeviceId(), task.getCloudletLength(),
-                    wlanDelay, wanDelay, edgeUtil);
-            if (SimUtils.getRandomDoubleNumber(0, 1) < prob)
-                result = EDGE_RSU;
-            else
+            if (wlanDelay <= 0 || !Double.isFinite(wlanDelay)) {
                 result = CLOUD_VIA_CN;
+            } else if (wanDelay <= 0 || !Double.isFinite(wanDelay)) {
+                result = EDGE_RSU;
+            } else {
+                double maxDelay = SimSettings.getInstance().getTaskLookUpTable()[task.getTaskType()][13];
+                if (maxDelay <= 0 || !Double.isFinite(maxDelay)) {
+                    maxDelay = Math.max(wlanDelay, wanDelay) * 2.0;
+                }
+
+                double prob = getGameTheoryHelper().getPi(task.getMobileDeviceId(), task.getCloudletLength(),
+                        wlanDelay, wanDelay, maxDelay);
+                if (SimUtils.getRandomDoubleNumber(0, 1) < prob)
+                    result = EDGE_RSU;
+                else
+                    result = CLOUD_VIA_CN;
+            }
         } else {
             SimLogger.printLine("Unknown simulation policy: " + policy + "! Terminating simulation...");
             System.exit(1);
